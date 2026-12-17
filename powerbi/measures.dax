@@ -1,0 +1,126 @@
+// ============================================================
+// S&P 500 Analytics: Power BI measures
+// Paste each measure into Power BI Desktop: Modeling > New measure.
+// Put them all in a "_Measures" table (Home > Enter data > empty table named _Measures).
+// Table names match the CSVs from 07_powerbi_exports.sql:
+//   fact_prices, dim_ticker, sector_monthly, dq_checks, plus the 'Date' table below.
+// ============================================================
+
+
+// ---------- Date table (Modeling > New table) ----------
+Date =
+ADDCOLUMNS (
+    CALENDAR ( MIN ( fact_prices[date] ), MAX ( fact_prices[date] ) ),
+    "Year", YEAR ( [Date] ),
+    "Month", FORMAT ( [Date], "MMM" ),
+    "Month Num", MONTH ( [Date] ),
+    "Year-Month", FORMAT ( [Date], "YYYY-MM" ),
+    "Quarter", "Q" & QUARTER ( [Date] )
+)
+// Then: Table tools > Mark as date table > Date. Sort "Month" by "Month Num".
+
+
+// ---------- Coverage ----------
+Tickers = DISTINCTCOUNT ( fact_prices[ticker] )
+
+Trading Days = DISTINCTCOUNT ( fact_prices[date] )
+
+Price Rows = COUNTROWS ( fact_prices )
+
+
+// ---------- Returns ----------
+Avg Daily Return = AVERAGE ( fact_prices[daily_return] )
+
+// Annualized from the average daily return (252 trading days)
+Annualized Return = ( 1 + [Avg Daily Return] ) ^ 252 - 1
+
+// Price change for one ticker over whatever dates are selected
+Ticker Period Return =
+VAR FirstDay = MIN ( fact_prices[date] )
+VAR LastDay  = MAX ( fact_prices[date] )
+VAR FirstClose = CALCULATE ( MIN ( fact_prices[close] ), fact_prices[date] = FirstDay )
+VAR LastClose  = CALCULATE ( MIN ( fact_prices[close] ), fact_prices[date] = LastDay )
+RETURN
+    DIVIDE ( LastClose, FirstClose ) - 1
+
+// Equal-weighted: average of each ticker's period return (works at sector or market level)
+Period Return (Equal Weight) =
+AVERAGEX ( VALUES ( fact_prices[ticker] ), [Ticker Period Return] )
+
+Up Day % =
+DIVIDE (
+    COUNTROWS ( FILTER ( fact_prices, fact_prices[daily_return] > 0 ) ),
+    COUNTROWS ( FILTER ( fact_prices, NOT ISBLANK ( fact_prices[daily_return] ) ) )
+)
+
+Best Day = MAX ( fact_prices[daily_return] )
+
+Worst Day = MIN ( fact_prices[daily_return] )
+
+
+// ---------- Risk ----------
+Daily Volatility = STDEV.S ( fact_prices[daily_return] )
+
+Annualized Volatility = [Daily Volatility] * SQRT ( 252 )
+
+// Return per unit of risk (no risk-free rate, so it is not a true Sharpe ratio)
+Return to Risk = DIVIDE ( [Annualized Return], [Annualized Volatility] )
+
+
+// ---------- Ranking ----------
+Sector Rank by Return =
+RANKX ( ALL ( dim_ticker[sector] ), [Period Return (Equal Weight)], , DESC, DENSE )
+
+Ticker Rank in Sector =
+RANKX (
+    CALCULATETABLE ( VALUES ( dim_ticker[ticker] ), ALLEXCEPT ( dim_ticker, dim_ticker[sector] ) ),
+    [Ticker Period Return], , DESC, DENSE
+)
+
+
+// ---------- Liquidity ----------
+Avg Daily Volume = AVERAGE ( fact_prices[volume] )
+
+Avg Dollar Volume = AVERAGEX ( fact_prices, fact_prices[close] * fact_prices[volume] )
+
+
+// ---------- Data quality (dq_checks) ----------
+Latest DQ Run = MAX ( dq_checks[run_id] )
+
+Latest Run Time =
+CALCULATE ( MAX ( dq_checks[run_at] ), dq_checks[run_id] = [Latest DQ Run] )
+
+Checks in Latest Run =
+VAR R = [Latest DQ Run]
+RETURN CALCULATE ( COUNTROWS ( dq_checks ), dq_checks[run_id] = R )
+
+Blocking Failures =
+VAR R = [Latest DQ Run]
+RETURN
+    CALCULATE (
+        COUNTROWS ( dq_checks ),
+        dq_checks[run_id] = R, dq_checks[severity] = "BLOCK", dq_checks[status] = "FAIL"
+    ) + 0
+
+Warnings =
+VAR R = [Latest DQ Run]
+RETURN
+    CALCULATE (
+        COUNTROWS ( dq_checks ),
+        dq_checks[run_id] = R, dq_checks[severity] = "WARN", dq_checks[status] = "FAIL"
+    ) + 0
+
+Checks Passed % =
+VAR R = [Latest DQ Run]
+RETURN
+    DIVIDE (
+        CALCULATE ( COUNTROWS ( dq_checks ), dq_checks[run_id] = R, dq_checks[status] = "PASS" ),
+        [Checks in Latest Run]
+    )
+
+Publish Status =
+IF ( [Blocking Failures] = 0, "Ready to publish", "Blocked: fix data first" )
+
+// Use as a conditional-format color on the Publish Status card (Format > Callout value > fx)
+Publish Status Color =
+IF ( [Blocking Failures] = 0, "#008A17", "#DC3C3D" )
