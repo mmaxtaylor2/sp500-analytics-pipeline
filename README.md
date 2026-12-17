@@ -5,6 +5,22 @@ End-to-end SQL analytics pipeline built on 619,040 rows of S&P 500 daily price d
 
 ---
 
+## Pipeline at a Glance
+
+```mermaid
+flowchart LR
+    A["Kaggle CSVs<br/>all_stocks_5yr.csv<br/>Sector_Summary.csv"] -->|COPY| B["stocks_raw<br/>619,040 rows"]
+    A -->|COPY| C["sectors<br/>505 tickers · 11 sectors"]
+    B --> D{"5-step cleaning<br/>NULLs · duplicates<br/>price logic · tickers"}
+    D --> E["stocks_clean<br/>+ daily_return via LAG"]
+    E --> F["10 analytical queries<br/>window functions · RANK · JOINs"]
+    C --> F
+    E --> G["sector_performance_report<br/>VIEW"]
+    C --> G
+    G --> H["generate_monthly_report<br/>stored procedure"]
+    G --> I["Power BI / Tableau"]
+```
+
 ## Project Structure
 
 | File | Description |
