@@ -10,3 +10,13 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["DataFolder","fact_prices","dim_ticker","sector_monthly","dq_checks","dq_latest"]
 
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Date
+ref table dq_latest
+ref table sector_monthly
+ref table fact_prices
+ref table dq_checks
+ref table dim_ticker
+ref table _Measures
+

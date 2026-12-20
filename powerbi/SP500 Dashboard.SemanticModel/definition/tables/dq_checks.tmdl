@@ -1,64 +1,64 @@
 table dq_checks
-	lineageTag: a38f6b9e-37fc-4adc-953e-f1d0546a62c3
+	lineageTag: a40d14fd-4d67-49db-9df2-f85c71b4b68e
 
 	column run_id
 		dataType: int64
-		lineageTag: 8f1f392e-6663-43d8-9257-08ee3801c3c7
+		lineageTag: 2460a0a3-101f-439a-b3fa-5db0b3f0465f
 		summarizeBy: none
 		sourceColumn: run_id
 
 	column run_at
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn
-		lineageTag: 7146cf05-01b7-4b74-8639-5557869c55b4
+		lineageTag: 5159ac3d-a105-438e-9610-7153416e8fc0
 		summarizeBy: none
 		sourceColumn: run_at
 
 	column check_id
 		dataType: string
-		lineageTag: 86577a2e-8c11-4896-897c-342aa1bd2297
+		lineageTag: ae5ae9f5-c10b-4a4c-b136-46442ce07223
 		summarizeBy: none
 		sourceColumn: check_id
 
 	column check_name
 		dataType: string
-		lineageTag: 6a8c3bc2-96ae-4dea-b4ce-f0087e9b952e
+		lineageTag: 0f705f00-fc43-4e47-afe3-b9bab6a660e9
 		summarizeBy: none
 		sourceColumn: check_name
 
 	column table_checked
 		dataType: string
-		lineageTag: db16742c-3050-4f62-967e-9b1e4e51e928
+		lineageTag: a419bcb9-576f-4a6d-9197-38751d0cedd5
 		summarizeBy: none
 		sourceColumn: table_checked
 
 	column severity
 		dataType: string
-		lineageTag: bf53e99b-7ca6-456d-b6a6-2240be503d8a
+		lineageTag: e6d87d0f-53f1-4423-896f-f8f75fdd4912
 		summarizeBy: none
 		sourceColumn: severity
 
 	column failed_rows
 		dataType: int64
-		lineageTag: d048d9dd-5474-4584-b26c-97914f5a71bb
+		lineageTag: 53133639-4f5a-4397-abee-158610d9c16e
 		summarizeBy: none
 		sourceColumn: failed_rows
 
 	column threshold
 		dataType: int64
-		lineageTag: a2175780-c99c-4175-9099-0f746109f9d9
+		lineageTag: 15f32b05-e5d9-4d62-88dd-5732cfcc5041
 		summarizeBy: none
 		sourceColumn: threshold
 
 	column status
 		dataType: string
-		lineageTag: 64933137-2df2-49b0-bcae-55cedbceb9f0
+		lineageTag: 161d68d0-6d20-4222-b055-2db4d98a9bfa
 		summarizeBy: none
 		sourceColumn: status
 
 	column detail
 		dataType: string
-		lineageTag: 395baeaa-16f1-4aa9-aaa1-feb70841acde
+		lineageTag: ff3372a9-a7a6-4056-b089-e1e90732eeb5
 		summarizeBy: none
 		sourceColumn: detail
 

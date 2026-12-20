@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SP500 Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0c1ccf61-43a5-4dbc-90fb-c4a877422093"
+  }
+}

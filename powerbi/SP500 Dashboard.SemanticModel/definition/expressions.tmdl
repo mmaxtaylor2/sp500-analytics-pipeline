@@ -1,5 +1,5 @@
 expression DataFolder = "\\Mac\Home\Downloads\SP500 Power BI\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: 26c2ee6d-f35a-4293-80a4-d6bbe329108a
+	lineageTag: 97e2a8c2-6a23-425f-8311-8846a47962de
 
 	annotation PBI_ResultType = Text
 

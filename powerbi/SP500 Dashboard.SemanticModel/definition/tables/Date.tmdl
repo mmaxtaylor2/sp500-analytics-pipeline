@@ -1,12 +1,12 @@
 table Date
-	lineageTag: 81524a98-7c25-4d09-99de-8d267dbcff1c
+	lineageTag: 8c92dce3-bfb6-4eb1-96c1-dda4b4e16432
 	dataCategory: Time
 
 	column Date
 		dataType: dateTime
 		isKey
 		formatString: yyyy-mm-dd
-		lineageTag: b4c897b5-34b8-414c-8ff2-03f5bc8538ef
+		lineageTag: daea8fb0-e6ab-4376-96f7-2b9418cdbb29
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Date]
@@ -14,14 +14,14 @@ table Date
 	column Year
 		dataType: int64
 		formatString: 0
-		lineageTag: bbfef902-90d0-43c1-aa7d-e187773d1f99
+		lineageTag: 1b409cdf-a289-4cf8-9b0e-b3c5a6462e33
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Year]
 
 	column Month
 		dataType: string
-		lineageTag: b98a7bc9-25b0-44a5-bbcb-c63b7d6ec46d
+		lineageTag: 05931bd2-7e77-4879-aad5-fbcaa8417a9f
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Month]
@@ -30,28 +30,28 @@ table Date
 	column 'Month Num'
 		dataType: int64
 		formatString: 0
-		lineageTag: b09f7c1f-d6d7-454b-9f53-6bb4299e4e5d
+		lineageTag: 30952b6c-41e8-466f-a5f7-ef19f5b84387
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Month Num]
 
-	column 'Year-Month'
+	column Year-Month
 		dataType: string
-		lineageTag: d090ebde-75ad-45e6-9399-3b28dd4da8d5
+		lineageTag: 58736292-38ed-4d75-9e54-5c5cd4b599f3
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Year-Month]
 
 	column Quarter
 		dataType: string
-		lineageTag: 0d02c5bc-ea7e-4bcf-a656-862ca3912a3e
+		lineageTag: ed88444f-9ea8-44dd-8d13-3f2cdebda193
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Quarter]
 
 	partition Date = calculated
 		mode: import
-		source = ```
+		source =
 				ADDCOLUMNS (
 				    CALENDAR ( MIN ( fact_prices[date] ), MAX ( fact_prices[date] ) ),
 				    "Year", YEAR ( [Date] ),
@@ -60,5 +60,4 @@ table Date
 				    "Year-Month", FORMAT ( [Date], "YYYY-MM" ),
 				    "Quarter", "Q" & QUARTER ( [Date] )
 				)
-				```
 

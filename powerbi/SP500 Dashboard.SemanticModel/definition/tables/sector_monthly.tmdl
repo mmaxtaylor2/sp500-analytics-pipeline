@@ -1,62 +1,64 @@
 table sector_monthly
-	lineageTag: 9d534741-5f71-4a56-89a1-3783cb7198f0
+	lineageTag: 9ee66805-8b3f-4800-bced-73b46f1896af
 
 	column sector
 		dataType: string
-		lineageTag: cc66f075-de2a-4dee-98bf-6311d71093cd
+		lineageTag: e5db3494-b894-4c0a-8eb5-ffaf339b303a
 		summarizeBy: none
 		sourceColumn: sector
 
 	column month
 		dataType: dateTime
-		formatString: yyyy-mm
-		lineageTag: 7c478233-e5ad-4ebe-b803-86a3621eec26
+		formatString: Long Date
+		lineageTag: 6dbe8c05-aec1-4ff5-9fe4-da1b30a1d63b
 		summarizeBy: none
 		sourceColumn: month
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column num_stocks
 		dataType: int64
-		lineageTag: 21be8289-aa7d-40d0-bdf0-342fecd0a150
+		lineageTag: 0a8dd9c9-4d6f-4e00-bff5-9ebc73a5ca98
 		summarizeBy: none
 		sourceColumn: num_stocks
 
 	column avg_close
 		dataType: double
-		lineageTag: d94db262-87d5-4485-b1ee-cdbd563b3a4f
+		lineageTag: 3f425c0b-2138-4ce2-a21e-81be31e97290
 		summarizeBy: none
 		sourceColumn: avg_close
 
 	column avg_daily_return
 		dataType: double
 		formatString: 0.00%
-		lineageTag: 155e3af3-d56f-4631-98c9-86ca5c3ab7f9
+		lineageTag: 838bc814-60b8-426a-b7a5-69c321a2a745
 		summarizeBy: none
 		sourceColumn: avg_daily_return
 
 	column worst_day
 		dataType: double
 		formatString: 0.00%
-		lineageTag: 09932dd6-5262-4578-87b6-05cd99fa7557
+		lineageTag: 3592af03-5515-486f-ad8f-b80ee2539ddf
 		summarizeBy: none
 		sourceColumn: worst_day
 
 	column best_day
 		dataType: double
 		formatString: 0.00%
-		lineageTag: ee56ef9c-62e0-4505-a094-3727108e0f90
+		lineageTag: 80d35ba5-8e81-4aa9-9590-940aa4c09a1b
 		summarizeBy: none
 		sourceColumn: best_day
 
 	column volatility
 		dataType: double
 		formatString: 0.00%
-		lineageTag: afda834c-dfb0-4496-bf37-48ae7e55fc02
+		lineageTag: 23e50e5e-c4df-4449-9671-566eec64d61b
 		summarizeBy: none
 		sourceColumn: volatility
 
 	column year
 		dataType: int64
-		lineageTag: 7054afb7-b24c-4fb3-83a0-bd02508142dd
+		lineageTag: f2941aad-d6b9-456b-936a-6341653bffdc
 		summarizeBy: none
 		sourceColumn: year
 

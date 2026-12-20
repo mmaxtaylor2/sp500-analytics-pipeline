@@ -3,7 +3,6 @@
   "datasetReference": {
     "byPath": {
       "path": "../SP500 Dashboard.SemanticModel"
-    },
-    "byConnection": null
+    }
   }
 }

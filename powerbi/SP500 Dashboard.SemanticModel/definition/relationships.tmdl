@@ -1,8 +1,8 @@
-relationship 27e10c1d-a629-4ae2-9d13-7b59a7d64ceb
+relationship 7471d5e1-2d24-425e-b63c-ef30c3b86045
 	fromColumn: fact_prices.ticker
 	toColumn: dim_ticker.ticker
 
-relationship 62cf2878-d9d5-4cd8-a4df-b4253e70157a
+relationship a00b0d99-1ec9-4c6e-9ffa-06eb8f557bdf
 	fromColumn: fact_prices.date
 	toColumn: Date.Date
 

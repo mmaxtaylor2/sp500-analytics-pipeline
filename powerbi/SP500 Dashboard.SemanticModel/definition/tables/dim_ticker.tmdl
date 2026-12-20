@@ -1,21 +1,21 @@
 table dim_ticker
-	lineageTag: 5edf81a3-ad1b-4525-a673-4f27072609ae
+	lineageTag: 01613751-6476-4fef-8abf-7f54ea9658a3
 
 	column ticker
 		dataType: string
-		lineageTag: c68f30d6-adf2-4c84-9346-d4eaeb1b8a04
+		lineageTag: 64dc1d3b-452c-4016-8e95-bc88b1b10ca4
 		summarizeBy: none
 		sourceColumn: ticker
 
 	column sector
 		dataType: string
-		lineageTag: c3067c66-e303-4b7d-aedb-ef9493e36a2b
+		lineageTag: 9c0c2c56-beb6-44b4-8476-2a3acda91a1c
 		summarizeBy: none
 		sourceColumn: sector
 
 	column industry
 		dataType: string
-		lineageTag: 9729a92e-7681-49dd-8d3b-fc27c20d9f5f
+		lineageTag: a9c666e9-9e51-40f7-9705-342155d49255
 		summarizeBy: none
 		sourceColumn: industry
 

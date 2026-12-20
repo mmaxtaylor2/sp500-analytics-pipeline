@@ -21,7 +21,7 @@ table _Measures
 		formatString: 0.00%
 		lineageTag: 3be2ba8b-fe33-42fc-9489-2260f3d268ae
 
-	measure 'Ticker Period Return' = ```
+	measure 'Ticker Period Return' =
 			IF ( HASONEVALUE ( fact_prices[ticker] ),
 			    VAR FirstDay = MIN ( fact_prices[date] )
 			    VAR LastDay  = MAX ( fact_prices[date] )
@@ -30,7 +30,6 @@ table _Measures
 			    RETURN
 			        DIVIDE ( LastClose, FirstClose ) - 1
 			)
-			```
 		formatString: 0.00%
 		lineageTag: a4e5170c-7977-4cd9-9847-5571c5208498
 
@@ -38,12 +37,11 @@ table _Measures
 		formatString: 0.00%
 		lineageTag: 46364e60-dbe8-4671-a2b4-ad586f22b49c
 
-	measure 'Up Day %' = ```
+	measure 'Up Day %' =
 			DIVIDE (
 			    COUNTROWS ( FILTER ( fact_prices, fact_prices[daily_return] > 0 ) ),
 			    COUNTROWS ( FILTER ( fact_prices, NOT ISBLANK ( fact_prices[daily_return] ) ) )
 			)
-			```
 		formatString: 0.00%
 		lineageTag: 3e28b0ff-f898-4051-aaa8-501f1241496c
 
@@ -71,14 +69,13 @@ table _Measures
 		formatString: 0
 		lineageTag: c4f4b097-b525-41e6-b041-9bdff5071f67
 
-	measure 'Ticker Rank in Sector' = ```
+	measure 'Ticker Rank in Sector' =
 			IF ( HASONEVALUE ( dim_ticker[ticker] ),
 			    RANKX (
 			        CALCULATETABLE ( VALUES ( dim_ticker[ticker] ), ALLEXCEPT ( dim_ticker, dim_ticker[sector] ) ),
 			        [Ticker Period Return], , DESC, DENSE
 			    )
 			)
-			```
 		formatString: 0
 		lineageTag: e94914b0-fcb4-45c1-b7d1-37b91185b3ad
 
@@ -98,43 +95,39 @@ table _Measures
 		formatString: yyyy-mm-dd hh:nn
 		lineageTag: 97704447-97ef-422e-874c-2b1169d74462
 
-	measure 'Checks in Latest Run' = ```
+	measure 'Checks in Latest Run' =
 			VAR R = [Latest DQ Run]
 			RETURN CALCULATE ( COUNTROWS ( dq_checks ), dq_checks[run_id] = R )
-			```
 		formatString: 0
 		lineageTag: bc847f95-bbe3-4c6d-a963-171531443f04
 
-	measure 'Blocking Failures' = ```
+	measure 'Blocking Failures' =
 			VAR R = [Latest DQ Run]
 			RETURN
 			    CALCULATE (
 			        COUNTROWS ( dq_checks ),
 			        dq_checks[run_id] = R, dq_checks[severity] = "BLOCK", dq_checks[status] = "FAIL"
 			    ) + 0
-			```
 		formatString: 0
 		lineageTag: 23e2d4bc-badb-4e3a-b67e-78c429654345
 
-	measure Warnings = ```
+	measure Warnings =
 			VAR R = [Latest DQ Run]
 			RETURN
 			    CALCULATE (
 			        COUNTROWS ( dq_checks ),
 			        dq_checks[run_id] = R, dq_checks[severity] = "WARN", dq_checks[status] = "FAIL"
 			    ) + 0
-			```
 		formatString: 0
 		lineageTag: 6fdb7cab-bca9-4611-ad1f-6dbdd92cb936
 
-	measure 'Checks Passed %' = ```
+	measure 'Checks Passed %' =
 			VAR R = [Latest DQ Run]
 			RETURN
 			    DIVIDE (
 			        CALCULATE ( COUNTROWS ( dq_checks ), dq_checks[run_id] = R, dq_checks[status] = "PASS" ),
 			        [Checks in Latest Run]
 			    )
-			```
 		formatString: 0.00%
 		lineageTag: 5a773b78-b0e0-4aaf-b592-e13aaac81481
 

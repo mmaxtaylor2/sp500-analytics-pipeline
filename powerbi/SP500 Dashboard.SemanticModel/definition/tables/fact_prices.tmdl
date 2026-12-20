@@ -1,56 +1,58 @@
 table fact_prices
-	lineageTag: 92556e9e-b820-4e16-8b6a-00e2cfa2c051
+	lineageTag: 60467527-6d5c-4d34-8acb-94661e691d68
 
 	column date
 		dataType: dateTime
-		formatString: yyyy-mm-dd
 		isHidden
-		lineageTag: 77895815-5b12-4b13-951b-b527a23a5313
+		formatString: yyyy-mm-dd
+		lineageTag: a198e669-98dc-4e85-bb9b-38e6dac19deb
 		summarizeBy: none
 		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column ticker
 		dataType: string
 		isHidden
-		lineageTag: 1fcfb026-77dd-42a5-bad5-dd2bda89f3b0
+		lineageTag: d8fbd50a-b5bf-4ce8-b33a-81d9886e6fc0
 		summarizeBy: none
 		sourceColumn: ticker
 
 	column open
 		dataType: double
-		lineageTag: ac1887bf-a808-4624-8068-cd068a860db2
+		lineageTag: 6cf6b1a4-1fd8-460e-9bff-e8da4b2b638b
 		summarizeBy: none
 		sourceColumn: open
 
 	column high
 		dataType: double
-		lineageTag: 8c1c50e2-3bba-458e-80aa-59574f1b961e
+		lineageTag: 6c83c18d-150f-4358-a6fc-c378f623061a
 		summarizeBy: none
 		sourceColumn: high
 
 	column low
 		dataType: double
-		lineageTag: 0b03249b-f463-4835-9bab-40946ffe776b
+		lineageTag: 1f532116-dc9f-4d7d-afe0-07a4401fbbef
 		summarizeBy: none
 		sourceColumn: low
 
 	column close
 		dataType: double
 		formatString: \$#,0.00
-		lineageTag: f0d5849b-f708-4166-b798-757a6f0887ce
+		lineageTag: 9882225f-0561-4313-a2e8-4bb7be64d8ac
 		summarizeBy: none
 		sourceColumn: close
 
 	column volume
 		dataType: int64
-		lineageTag: d08e5f4c-1369-40e0-abff-465af8a26f2e
+		lineageTag: 8650dc02-09cf-45b8-8a86-06ea62cfbf42
 		summarizeBy: sum
 		sourceColumn: volume
 
 	column daily_return
 		dataType: double
 		formatString: 0.00%
-		lineageTag: 3be92ad1-e4cc-44c0-9df3-3045a7bc55a9
+		lineageTag: a1d480e7-8e45-438e-8b55-602d28a41669
 		summarizeBy: none
 		sourceColumn: daily_return
 
