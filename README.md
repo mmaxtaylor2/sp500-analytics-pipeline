@@ -1,8 +1,6 @@
 # S&P 500 Financial Analytics Pipeline
 
-**Skills:** PostgreSQL (SQL, window functions, plpgsql) · Power BI (DAX) · data quality checks · star schema
-
-**Keywords:** ETL pipeline · Data quality · SQL · Data modeling · Business intelligence
+**Skills:** PostgreSQL (SQL, window functions, plpgsql) · Power BI (DAX) · data quality checks · star schema · ETL pipeline · data modeling · business intelligence
 
 I built a PostgreSQL pipeline on 619,040 rows of S&P 500 daily prices (505 companies, 11 sectors, 2013-2018). It loads and cleans the data, runs 12 data quality checks before anything gets published, and exports a star schema to Power BI.
 
