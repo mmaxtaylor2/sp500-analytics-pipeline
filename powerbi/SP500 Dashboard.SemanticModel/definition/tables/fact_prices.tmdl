@@ -1,0 +1,67 @@
+table fact_prices
+	lineageTag: 92556e9e-b820-4e16-8b6a-00e2cfa2c051
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: 77895815-5b12-4b13-951b-b527a23a5313
+		summarizeBy: none
+		sourceColumn: date
+
+	column ticker
+		dataType: string
+		isHidden
+		lineageTag: 1fcfb026-77dd-42a5-bad5-dd2bda89f3b0
+		summarizeBy: none
+		sourceColumn: ticker
+
+	column open
+		dataType: double
+		lineageTag: ac1887bf-a808-4624-8068-cd068a860db2
+		summarizeBy: none
+		sourceColumn: open
+
+	column high
+		dataType: double
+		lineageTag: 8c1c50e2-3bba-458e-80aa-59574f1b961e
+		summarizeBy: none
+		sourceColumn: high
+
+	column low
+		dataType: double
+		lineageTag: 0b03249b-f463-4835-9bab-40946ffe776b
+		summarizeBy: none
+		sourceColumn: low
+
+	column close
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: f0d5849b-f708-4166-b798-757a6f0887ce
+		summarizeBy: none
+		sourceColumn: close
+
+	column volume
+		dataType: int64
+		lineageTag: d08e5f4c-1369-40e0-abff-465af8a26f2e
+		summarizeBy: sum
+		sourceColumn: volume
+
+	column daily_return
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 3be92ad1-e4cc-44c0-9df3-3045a7bc55a9
+		summarizeBy: none
+		sourceColumn: daily_return
+
+	partition fact_prices = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_prices.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.TransformColumns(Promoted, {{"open", each if _ = "" then null else _}, {"high", each if _ = "" then null else _}, {"low", each if _ = "" then null else _}, {"close", each if _ = "" then null else _}, {"volume", each if _ = "" then null else _}, {"daily_return", each if _ = "" then null else _}}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"date", type date}, {"ticker", type text}, {"open", type number}, {"high", type number}, {"low", type number}, {"close", type number}, {"volume", Int64.Type}, {"daily_return", type number}}, "en-US")
+				in
+				    Typed
+

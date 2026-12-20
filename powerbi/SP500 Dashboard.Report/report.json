@@ -1,0 +1,215 @@
+{
+  "config": "{\"version\": \"5.43\", \"themeCollection\": {}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"settings\": {\"useStylableVisualContainerHeader\": true}}",
+  "resourcePackages": [],
+  "layoutOptimization": 0,
+  "filters": "[]",
+  "sections": [
+    {
+      "name": "ReportSection0",
+      "displayName": "Market Overview",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 20,
+          "z": 0,
+          "width": 290,
+          "height": 110,
+          "config": "{\"name\": \"9ae571e2e19f4cfb8027\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 20, \"z\": 0, \"width\": 290, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Tickers\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Tickers\"}, \"Name\": \"_Measures.Tickers\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tickers'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 330,
+          "y": 20,
+          "z": 1000,
+          "width": 290,
+          "height": 110,
+          "config": "{\"name\": \"2322f1ce6832495d8a4b\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 330, \"y\": 20, \"z\": 1000, \"width\": 290, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Trading Days\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Trading Days\"}, \"Name\": \"_Measures.Trading Days\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Trading days'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 20,
+          "z": 2000,
+          "width": 290,
+          "height": 110,
+          "config": "{\"name\": \"c461d1fb933a4eefa134\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 20, \"z\": 2000, \"width\": 290, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Annualized Return\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Annualized Return\"}, \"Name\": \"_Measures.Annualized Return\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Annualized return'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 950,
+          "y": 20,
+          "z": 3000,
+          "width": 290,
+          "height": 110,
+          "config": "{\"name\": \"31a3a6a362a24be194c7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 950, \"y\": 20, \"z\": 3000, \"width\": 290, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Annualized Volatility\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Annualized Volatility\"}, \"Name\": \"_Measures.Annualized Volatility\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Annualized volatility'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 150,
+          "z": 4000,
+          "width": 200,
+          "height": 110,
+          "config": "{\"name\": \"b94bce67a45c4564ae9d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 150, \"z\": 4000, \"width\": 200, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Date.Date\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"dt\", \"Entity\": \"Date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"dt\"}}, \"Property\": \"Date\"}, \"Name\": \"Date.Date\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Date range'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Between'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 280,
+          "z": 5000,
+          "width": 200,
+          "height": 90,
+          "config": "{\"name\": \"0807e30f76614d03aa9c\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 280, \"z\": 5000, \"width\": 200, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_ticker.sector\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_ticker\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"sector\"}, \"Name\": \"dim_ticker.sector\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Sector'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 240,
+          "y": 150,
+          "z": 6000,
+          "width": 500,
+          "height": 330,
+          "config": "{\"name\": \"11357f5a1b2548f28929\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 240, \"y\": 150, \"z\": 6000, \"width\": 500, \"height\": 330}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_ticker.sector\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Period Return (Equal Weight)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}, {\"Name\": \"d\", \"Entity\": \"dim_ticker\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"sector\"}, \"Name\": \"dim_ticker.sector\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Period Return (Equal Weight)\"}, \"Name\": \"_Measures.Period Return (Equal Weight)\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Period Return (Equal Weight)\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tech stocks gained 175% on average; Energy fell 6%'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 760,
+          "y": 150,
+          "z": 7000,
+          "width": 500,
+          "height": 330,
+          "config": "{\"name\": \"56e31327771c4a4ab24a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 760, \"y\": 150, \"z\": 7000, \"width\": 500, \"height\": 330}}], \"singleVisual\": {\"visualType\": \"scatterChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_ticker.sector\", \"active\": true}], \"X\": [{\"queryRef\": \"_Measures.Annualized Volatility\"}], \"Y\": [{\"queryRef\": \"_Measures.Annualized Return\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}, {\"Name\": \"d\", \"Entity\": \"dim_ticker\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"sector\"}, \"Name\": \"dim_ticker.sector\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Annualized Volatility\"}, \"Name\": \"_Measures.Annualized Volatility\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Annualized Return\"}, \"Name\": \"_Measures.Annualized Return\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Energy carried the most risk for the lowest return'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 500,
+          "z": 8000,
+          "width": 1240,
+          "height": 200,
+          "config": "{\"name\": \"e40a501d67ee4974ac03\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 500, \"z\": 8000, \"width\": 1240, \"height\": 200}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Date.Year-Month\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Avg Daily Return\"}], \"Series\": [{\"queryRef\": \"dim_ticker.sector\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"dt\", \"Entity\": \"Date\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}, {\"Name\": \"d\", \"Entity\": \"dim_ticker\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"dt\"}}, \"Property\": \"Year-Month\"}, \"Name\": \"Date.Year-Month\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Avg Daily Return\"}, \"Name\": \"_Measures.Avg Daily Return\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"sector\"}, \"Name\": \"dim_ticker.sector\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Average daily return by month (use the sector slicer to compare 3-4 sectors)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "ordinal": 0
+    },
+    {
+      "name": "ReportSection1",
+      "displayName": "Sector Drill-Down",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 20,
+          "z": 0,
+          "width": 400,
+          "height": 90,
+          "config": "{\"name\": \"820c776032e04e3b96e6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 20, \"z\": 0, \"width\": 400, \"height\": 90}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_ticker.sector\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"d\", \"Entity\": \"dim_ticker\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"sector\"}, \"Name\": \"dim_ticker.sector\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Pick one sector'\"}}}}}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"selection\": [{\"properties\": {\"singleSelect\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"strictSingleSelect\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 130,
+          "z": 1000,
+          "width": 640,
+          "height": 330,
+          "config": "{\"name\": \"68450ea5a07945db8f01\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 130, \"z\": 1000, \"width\": 640, \"height\": 330}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_ticker.ticker\"}, {\"queryRef\": \"_Measures.Ticker Period Return\"}, {\"queryRef\": \"_Measures.Annualized Volatility\"}, {\"queryRef\": \"_Measures.Up Day %\"}, {\"queryRef\": \"_Measures.Avg Dollar Volume\"}, {\"queryRef\": \"_Measures.Ticker Rank in Sector\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}, {\"Name\": \"d\", \"Entity\": \"dim_ticker\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"d\"}}, \"Property\": \"ticker\"}, \"Name\": \"dim_ticker.ticker\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Ticker Period Return\"}, \"Name\": \"_Measures.Ticker Period Return\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Annualized Volatility\"}, \"Name\": \"_Measures.Annualized Volatility\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Up Day %\"}, \"Name\": \"_Measures.Up Day %\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Avg Dollar Volume\"}, \"Name\": \"_Measures.Avg Dollar Volume\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Ticker Rank in Sector\"}, \"Name\": \"_Measures.Ticker Rank in Sector\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Ticker Rank in Sector\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Tickers in the sector, ranked by return (click a row to chart it)'\"}}}}}]}, \"objects\": {\"total\": [{\"properties\": {\"totals\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 680,
+          "y": 130,
+          "z": 2000,
+          "width": 580,
+          "height": 330,
+          "config": "{\"name\": \"0ae182e0718447e7aff9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 680, \"y\": 130, \"z\": 2000, \"width\": 580, \"height\": 330}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fact_prices.date\", \"active\": true}], \"Y\": [{\"queryRef\": \"Avg(fact_prices.close)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"f\", \"Entity\": \"fact_prices\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"date\"}, \"Name\": \"fact_prices.date\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"f\"}}, \"Property\": \"close\"}}, \"Function\": 1}, \"Name\": \"Avg(fact_prices.close)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Closing price'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 480,
+          "z": 3000,
+          "width": 1240,
+          "height": 220,
+          "config": "{\"name\": \"960f0254fac343e3a04f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 480, \"z\": 3000, \"width\": 1240, \"height\": 220}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"sector_monthly.sector\", \"active\": true}], \"Columns\": [{\"queryRef\": \"sector_monthly.year\"}], \"Values\": [{\"queryRef\": \"Avg(sector_monthly.avg_daily_return)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"sector_monthly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"sector\"}, \"Name\": \"sector_monthly.sector\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"year\"}, \"Name\": \"sector_monthly.year\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"avg_daily_return\"}}, \"Function\": 1}, \"Name\": \"Avg(sector_monthly.avg_daily_return)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Average daily return by sector and year'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "ordinal": 1
+    },
+    {
+      "name": "ReportSection2",
+      "displayName": "Data Quality",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "config": "{}",
+      "filters": "[]",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 20,
+          "z": 0,
+          "width": 290,
+          "height": 110,
+          "config": "{\"name\": \"41d20d3776d34cc1a605\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 20, \"z\": 0, \"width\": 290, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Publish Status\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Publish Status\"}, \"Name\": \"_Measures.Publish Status\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Publish status'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 330,
+          "y": 20,
+          "z": 1000,
+          "width": 290,
+          "height": 110,
+          "config": "{\"name\": \"c9945958d4614bb390d7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 330, \"y\": 20, \"z\": 1000, \"width\": 290, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Blocking Failures\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Blocking Failures\"}, \"Name\": \"_Measures.Blocking Failures\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Blocking failures'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 20,
+          "z": 2000,
+          "width": 290,
+          "height": 110,
+          "config": "{\"name\": \"9f6e2f3f7c5f458384e1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 640, \"y\": 20, \"z\": 2000, \"width\": 290, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Warnings\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Warnings\"}, \"Name\": \"_Measures.Warnings\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Warnings'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 950,
+          "y": 20,
+          "z": 3000,
+          "width": 290,
+          "height": 110,
+          "config": "{\"name\": \"261e092ae21f499c9cd2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 950, \"y\": 20, \"z\": 3000, \"width\": 290, \"height\": 110}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Checks Passed %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Checks Passed %\"}, \"Name\": \"_Measures.Checks Passed %\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Checks passed'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 150,
+          "z": 4000,
+          "width": 1240,
+          "height": 330,
+          "config": "{\"name\": \"970b547ddac54f3bbc91\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 150, \"z\": 4000, \"width\": 1240, \"height\": 330}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dq_latest.check_id\"}, {\"queryRef\": \"dq_latest.check_name\"}, {\"queryRef\": \"dq_latest.severity\"}, {\"queryRef\": \"dq_latest.failed_rows\"}, {\"queryRef\": \"dq_latest.threshold\"}, {\"queryRef\": \"dq_latest.status\"}, {\"queryRef\": \"dq_latest.detail\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"l\", \"Entity\": \"dq_latest\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l\"}}, \"Property\": \"check_id\"}, \"Name\": \"dq_latest.check_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l\"}}, \"Property\": \"check_name\"}, \"Name\": \"dq_latest.check_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l\"}}, \"Property\": \"severity\"}, \"Name\": \"dq_latest.severity\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l\"}}, \"Property\": \"failed_rows\"}, \"Name\": \"dq_latest.failed_rows\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l\"}}, \"Property\": \"threshold\"}, \"Name\": \"dq_latest.threshold\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l\"}}, \"Property\": \"status\"}, \"Name\": \"dq_latest.status\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l\"}}, \"Property\": \"detail\"}, \"Name\": \"dq_latest.detail\"}], \"OrderBy\": [{\"Direction\": 1, \"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"l\"}}, \"Property\": \"check_id\"}}}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Latest run: all 12 checks'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 500,
+          "z": 5000,
+          "width": 1240,
+          "height": 200,
+          "config": "{\"name\": \"48951e3c9d594c529380\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 500, \"z\": 5000, \"width\": 1240, \"height\": 200}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dq_checks.run_id\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Failed Checks\"}], \"Series\": [{\"queryRef\": \"dq_checks.severity\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}, {\"Name\": \"q\", \"Entity\": \"dq_checks\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"q\"}}, \"Property\": \"run_id\"}, \"Name\": \"dq_checks.run_id\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Failed Checks\"}, \"Name\": \"_Measures.Failed Checks\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"q\"}}, \"Property\": \"severity\"}, \"Name\": \"dq_checks.severity\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Run 1 was blocked by 11 bad ticks; after the fix, run 2 passed'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "ordinal": 2
+    }
+  ]
+}

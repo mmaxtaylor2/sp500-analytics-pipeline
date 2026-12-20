@@ -36,12 +36,15 @@ Annualized Return = ( 1 + [Avg Daily Return] ) ^ 252 - 1
 
 // Price change for one ticker over whatever dates are selected
 Ticker Period Return =
-VAR FirstDay = MIN ( fact_prices[date] )
-VAR LastDay  = MAX ( fact_prices[date] )
-VAR FirstClose = CALCULATE ( MIN ( fact_prices[close] ), fact_prices[date] = FirstDay )
-VAR LastClose  = CALCULATE ( MIN ( fact_prices[close] ), fact_prices[date] = LastDay )
-RETURN
-    DIVIDE ( LastClose, FirstClose ) - 1
+IF ( HASONEVALUE ( fact_prices[ticker] ),
+    VAR FirstDay = MIN ( fact_prices[date] )
+    VAR LastDay  = MAX ( fact_prices[date] )
+    VAR FirstClose = CALCULATE ( MIN ( fact_prices[close] ), fact_prices[date] = FirstDay )
+    VAR LastClose  = CALCULATE ( MIN ( fact_prices[close] ), fact_prices[date] = LastDay )
+    RETURN
+        DIVIDE ( LastClose, FirstClose ) - 1
+)
+// Blank at total level: a first-to-last close across many tickers means nothing
 
 // Equal-weighted: average of each ticker's period return (works at sector or market level)
 Period Return (Equal Weight) =
@@ -72,9 +75,11 @@ Sector Rank by Return =
 RANKX ( ALL ( dim_ticker[sector] ), [Period Return (Equal Weight)], , DESC, DENSE )
 
 Ticker Rank in Sector =
-RANKX (
-    CALCULATETABLE ( VALUES ( dim_ticker[ticker] ), ALLEXCEPT ( dim_ticker, dim_ticker[sector] ) ),
-    [Ticker Period Return], , DESC, DENSE
+IF ( HASONEVALUE ( dim_ticker[ticker] ),
+    RANKX (
+        CALCULATETABLE ( VALUES ( dim_ticker[ticker] ), ALLEXCEPT ( dim_ticker, dim_ticker[sector] ) ),
+        [Ticker Period Return], , DESC, DENSE
+    )
 )
 
 
@@ -124,3 +129,7 @@ IF ( [Blocking Failures] = 0, "Ready to publish", "Blocked: fix data first" )
 // Use as a conditional-format color on the Publish Status card (Format > Callout value > fx)
 Publish Status Color =
 IF ( [Blocking Failures] = 0, "#008A17", "#DC3C3D" )
+
+// Failed checks per run (column chart on the Data Quality page)
+Failed Checks =
+CALCULATE ( COUNTROWS ( dq_checks ), dq_checks[status] = "FAIL" ) + 0

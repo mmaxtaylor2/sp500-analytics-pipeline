@@ -1,0 +1,74 @@
+table sector_monthly
+	lineageTag: 9d534741-5f71-4a56-89a1-3783cb7198f0
+
+	column sector
+		dataType: string
+		lineageTag: cc66f075-de2a-4dee-98bf-6311d71093cd
+		summarizeBy: none
+		sourceColumn: sector
+
+	column month
+		dataType: dateTime
+		formatString: yyyy-mm
+		lineageTag: 7c478233-e5ad-4ebe-b803-86a3621eec26
+		summarizeBy: none
+		sourceColumn: month
+
+	column num_stocks
+		dataType: int64
+		lineageTag: 21be8289-aa7d-40d0-bdf0-342fecd0a150
+		summarizeBy: none
+		sourceColumn: num_stocks
+
+	column avg_close
+		dataType: double
+		lineageTag: d94db262-87d5-4485-b1ee-cdbd563b3a4f
+		summarizeBy: none
+		sourceColumn: avg_close
+
+	column avg_daily_return
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 155e3af3-d56f-4631-98c9-86ca5c3ab7f9
+		summarizeBy: none
+		sourceColumn: avg_daily_return
+
+	column worst_day
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 09932dd6-5262-4578-87b6-05cd99fa7557
+		summarizeBy: none
+		sourceColumn: worst_day
+
+	column best_day
+		dataType: double
+		formatString: 0.00%
+		lineageTag: ee56ef9c-62e0-4505-a094-3727108e0f90
+		summarizeBy: none
+		sourceColumn: best_day
+
+	column volatility
+		dataType: double
+		formatString: 0.00%
+		lineageTag: afda834c-dfb0-4496-bf37-48ae7e55fc02
+		summarizeBy: none
+		sourceColumn: volatility
+
+	column year
+		dataType: int64
+		lineageTag: 7054afb7-b24c-4fb3-83a0-bd02508142dd
+		summarizeBy: none
+		sourceColumn: year
+
+	partition sector_monthly = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "sector_monthly.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.TransformColumns(Promoted, {{"num_stocks", each if _ = "" then null else _}, {"avg_close", each if _ = "" then null else _}, {"avg_daily_return", each if _ = "" then null else _}, {"worst_day", each if _ = "" then null else _}, {"best_day", each if _ = "" then null else _}, {"volatility", each if _ = "" then null else _}}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"sector", type text}, {"month", type date}, {"num_stocks", Int64.Type}, {"avg_close", type number}, {"avg_daily_return", type number}, {"worst_day", type number}, {"best_day", type number}, {"volatility", type number}}, "en-US"),
+				    AddYear = Table.AddColumn(Typed, "year", each Date.Year([month]), Int64.Type)
+				in
+				    AddYear
+

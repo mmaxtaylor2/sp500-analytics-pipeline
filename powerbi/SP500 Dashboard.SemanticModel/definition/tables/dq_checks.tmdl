@@ -1,0 +1,75 @@
+table dq_checks
+	lineageTag: a38f6b9e-37fc-4adc-953e-f1d0546a62c3
+
+	column run_id
+		dataType: int64
+		lineageTag: 8f1f392e-6663-43d8-9257-08ee3801c3c7
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column run_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 7146cf05-01b7-4b74-8639-5557869c55b4
+		summarizeBy: none
+		sourceColumn: run_at
+
+	column check_id
+		dataType: string
+		lineageTag: 86577a2e-8c11-4896-897c-342aa1bd2297
+		summarizeBy: none
+		sourceColumn: check_id
+
+	column check_name
+		dataType: string
+		lineageTag: 6a8c3bc2-96ae-4dea-b4ce-f0087e9b952e
+		summarizeBy: none
+		sourceColumn: check_name
+
+	column table_checked
+		dataType: string
+		lineageTag: db16742c-3050-4f62-967e-9b1e4e51e928
+		summarizeBy: none
+		sourceColumn: table_checked
+
+	column severity
+		dataType: string
+		lineageTag: bf53e99b-7ca6-456d-b6a6-2240be503d8a
+		summarizeBy: none
+		sourceColumn: severity
+
+	column failed_rows
+		dataType: int64
+		lineageTag: d048d9dd-5474-4584-b26c-97914f5a71bb
+		summarizeBy: none
+		sourceColumn: failed_rows
+
+	column threshold
+		dataType: int64
+		lineageTag: a2175780-c99c-4175-9099-0f746109f9d9
+		summarizeBy: none
+		sourceColumn: threshold
+
+	column status
+		dataType: string
+		lineageTag: 64933137-2df2-49b0-bcae-55cedbceb9f0
+		summarizeBy: none
+		sourceColumn: status
+
+	column detail
+		dataType: string
+		lineageTag: 395baeaa-16f1-4aa9-aaa1-feb70841acde
+		summarizeBy: none
+		sourceColumn: detail
+
+	partition dq_checks = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dq_checks.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.TransformColumns(Promoted, {{"run_id", each if _ = "" then null else _}, {"failed_rows", each if _ = "" then null else _}, {"threshold", each if _ = "" then null else _}}),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"run_id", Int64.Type}, {"run_at", type datetime}, {"check_id", type text}, {"check_name", type text}, {"table_checked", type text}, {"severity", type text}, {"failed_rows", Int64.Type}, {"threshold", Int64.Type}, {"status", type text}, {"detail", type text}}, "en-US")
+				in
+				    Typed
+

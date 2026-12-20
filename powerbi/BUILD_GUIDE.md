@@ -4,6 +4,13 @@ This guide covers building the dashboard on top of the SQL pipeline. It runs Pow
 
 **Time:** about 1.5 to 2 hours the first time.
 
+## Shortcut: open the finished dashboard
+
+- **`SP500 Dashboard.pbix`** opens with the data already loaded.
+- **`SP500 Dashboard.pbip`** is the same report as a Power BI project. To refresh it, run the export (Step 1), then in Power BI go to **Transform data > Edit parameters** and set `DataFolder` to the full path of your `powerbi/data/` folder, ending in a backslash.
+
+The steps below rebuild it from scratch.
+
 ---
 
 ## Step 1: Export the data (Mac side)
@@ -43,7 +50,7 @@ Parallels shares your Mac home folder, so you don't need to copy anything.
 
 ## Step 3: Build the model
 
-1. Create the `Date` table and all measures from [`measures.dax`](measures.dax). Put the measures in an empty `_Measures` table.
+1. Create the `Date` table and all 26 measures from [`measures.dax`](measures.dax). Put the measures in an empty `_Measures` table.
 2. In **Model view**, set up these relationships (single direction, one to many):
 
 ```

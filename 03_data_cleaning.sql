@@ -4,7 +4,7 @@
 -- ============================================================
 -- Step 1: Check for NULL values across all 7 columns
 -- Step 2: Detect duplicate rows across ticker and date
--- Step 3: Validate price logic (high >= low, close > 0)
+-- Step 3: Validate price logic (high >= low, open/close inside the high-low range, prices > 0)
 -- Step 4: Standardize ticker formatting
 -- Step 5: Create stocks_clean with daily_return calculated
 -- ============================================================
@@ -28,10 +28,14 @@ HAVING COUNT(*) > 1
 ORDER BY occurrences DESC
 LIMIT 20;
 
--- Step 3: Price logic violations (high < low, or close <= 0)
+-- Step 3: Price logic violations (high < low, open/close outside the
+-- high-low range, or non-positive prices). On the Kaggle file this finds
+-- 11 bad ticks, e.g. LNT 2016-05-19 closing at 17.87 with a 35.09 low
 SELECT COUNT(*) AS price_violations
 FROM stocks_raw
 WHERE high < low
+   OR open NOT BETWEEN low AND high
+   OR close NOT BETWEEN low AND high
    OR close <= 0
    OR open <= 0;
 
@@ -41,7 +45,8 @@ FROM stocks_raw
 WHERE name != UPPER(TRIM(name));
 
 -- Step 5: Create cleaned table with daily_return
--- Removes NULLs, duplicates, and price violations
+-- Removes NULLs, duplicates, and price violations (including bad ticks
+-- where open or close sits outside the day's high-low range)
 -- Adds daily_return as (close - prior close) / prior close
 CREATE TABLE IF NOT EXISTS stocks_clean AS
 WITH deduped AS (
@@ -49,6 +54,8 @@ WITH deduped AS (
     FROM stocks_raw
     WHERE close > 0
       AND high >= low
+      AND open BETWEEN low AND high
+      AND close BETWEEN low AND high
       AND open > 0
       AND date IS NOT NULL
       AND name IS NOT NULL

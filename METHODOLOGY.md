@@ -34,7 +34,7 @@ Normalized relational schema across two linked tables with primary key constrain
 ### Data Cleaning Pipeline (5 steps)
 1. NULL check across all 7 columns
 2. Duplicate detection by ticker and date
-3. Price logic validation (high ≥ low, close > 0)
+3. Price logic validation (high ≥ low, open and close inside the high-low range, prices > 0)
 4. Ticker formatting standardization
 5. Creation of `stocks_clean` with `daily_return` calculated via LAG window function
 
@@ -68,16 +68,21 @@ Normalized relational schema across two linked tables with primary key constrain
 
 - Every run is written to `dq_check_log`, so there's an audit trail.
 - `dq_publish_gate` returns `ok_to_publish = false` if any **Block** check fails, and the Power BI export refuses to run.
+- **Caught real bad data:** on the full Kaggle file, the first run failed DQ04 and the gate blocked the export. 11 rows had an open or close outside the day's high-low range, such as LNT on 2016-05-19 (close $17.87, low $35.09) and SPG on 2014-05-28 (close $165.42, low $174.50). Step 3 of the cleaning now removes these rows, and the second run passed every blocking check (619,017 clean rows). The Data Quality page shows both runs.
 - **Tested** against a synthetic 20-ticker dataset with 6 planted defects (a duplicate, a NULL, an open above the high, a 79% spike, a 7-day stale price, an unmapped ticker). Each one was caught, and the gate blocked the export until the blocking defects were fixed.
 
 ### Power BI Dashboard
-The `powerbi/` folder has everything needed to build the dashboard in Power BI Desktop:
+`powerbi/SP500 Dashboard.pbix` is the finished dashboard. The same report is also saved as a Power BI project (`.pbip`), so the model and every measure can be read as text and tracked in Git.
 - **Star schema:** `fact_prices` (one row per ticker per day) → `dim_ticker` and a `Date` table.
-- **25 DAX measures:** equal-weighted period return, annualized return and volatility, return-to-risk, sector and in-sector ranks, dollar volume, and data quality status.
+- **26 DAX measures:** equal-weighted period return, annualized return and volatility, return-to-risk, sector and in-sector ranks, dollar volume, and data quality status.
 - **3 pages:**
   1. **Market Overview:** sector returns and a risk/return scatter.
   2. **Sector Drill-Down:** ticker table and a monthly heatmap.
   3. **Data Quality:** publish status, check results and failure trend.
+
+![Sector Drill-Down](powerbi/screenshots/2_sector_drilldown.png)
+
+![Data Quality](powerbi/screenshots/3_data_quality.png)
 
 ### Reporting Layer
 - **`sector_performance_report` VIEW** — consolidates all data into 11 sector × 61 month summaries, structured as a direct feed for Power BI or Tableau with real-time refresh capability

@@ -1,0 +1,162 @@
+table _Measures
+	lineageTag: 444a63fe-c15e-419b-a8d9-4b8f602f3e2d
+
+	measure Tickers = DISTINCTCOUNT ( fact_prices[ticker] )
+		formatString: #,0
+		lineageTag: b1b8f438-761a-4e00-8c60-42f60e496a84
+
+	measure 'Trading Days' = DISTINCTCOUNT ( fact_prices[date] )
+		formatString: #,0
+		lineageTag: 4cbdcf47-5e8d-4260-9070-1a4103283b82
+
+	measure 'Price Rows' = COUNTROWS ( fact_prices )
+		formatString: #,0
+		lineageTag: 032646f8-4f3d-4745-abc2-88f85ef9eaa7
+
+	measure 'Avg Daily Return' = AVERAGE ( fact_prices[daily_return] )
+		formatString: 0.00%
+		lineageTag: b0367775-0d4a-4817-bc27-e64f2527f07e
+
+	measure 'Annualized Return' = ( 1 + [Avg Daily Return] ) ^ 252 - 1
+		formatString: 0.00%
+		lineageTag: 3be2ba8b-fe33-42fc-9489-2260f3d268ae
+
+	measure 'Ticker Period Return' = ```
+			IF ( HASONEVALUE ( fact_prices[ticker] ),
+			    VAR FirstDay = MIN ( fact_prices[date] )
+			    VAR LastDay  = MAX ( fact_prices[date] )
+			    VAR FirstClose = CALCULATE ( MIN ( fact_prices[close] ), fact_prices[date] = FirstDay )
+			    VAR LastClose  = CALCULATE ( MIN ( fact_prices[close] ), fact_prices[date] = LastDay )
+			    RETURN
+			        DIVIDE ( LastClose, FirstClose ) - 1
+			)
+			```
+		formatString: 0.00%
+		lineageTag: a4e5170c-7977-4cd9-9847-5571c5208498
+
+	measure 'Period Return (Equal Weight)' = AVERAGEX ( VALUES ( fact_prices[ticker] ), [Ticker Period Return] )
+		formatString: 0.00%
+		lineageTag: 46364e60-dbe8-4671-a2b4-ad586f22b49c
+
+	measure 'Up Day %' = ```
+			DIVIDE (
+			    COUNTROWS ( FILTER ( fact_prices, fact_prices[daily_return] > 0 ) ),
+			    COUNTROWS ( FILTER ( fact_prices, NOT ISBLANK ( fact_prices[daily_return] ) ) )
+			)
+			```
+		formatString: 0.00%
+		lineageTag: 3e28b0ff-f898-4051-aaa8-501f1241496c
+
+	measure 'Best Day' = MAX ( fact_prices[daily_return] )
+		formatString: 0.00%
+		lineageTag: 959ceadf-41e4-4e96-93cf-d20221195fca
+
+	measure 'Worst Day' = MIN ( fact_prices[daily_return] )
+		formatString: 0.00%
+		lineageTag: dd846b3a-4686-4066-8608-b566dbbc5def
+
+	measure 'Daily Volatility' = STDEV.S ( fact_prices[daily_return] )
+		formatString: 0.00%
+		lineageTag: ada4f29a-0ada-4db9-8447-e7ab3177d9b5
+
+	measure 'Annualized Volatility' = [Daily Volatility] * SQRT ( 252 )
+		formatString: 0.00%
+		lineageTag: e84e2382-0404-4cb4-932d-dd43ed469721
+
+	measure 'Return to Risk' = DIVIDE ( [Annualized Return], [Annualized Volatility] )
+		formatString: 0.00
+		lineageTag: 0d158732-80bf-4873-af8d-9ce794230ae0
+
+	measure 'Sector Rank by Return' = RANKX ( ALL ( dim_ticker[sector] ), [Period Return (Equal Weight)], , DESC, DENSE )
+		formatString: 0
+		lineageTag: c4f4b097-b525-41e6-b041-9bdff5071f67
+
+	measure 'Ticker Rank in Sector' = ```
+			IF ( HASONEVALUE ( dim_ticker[ticker] ),
+			    RANKX (
+			        CALCULATETABLE ( VALUES ( dim_ticker[ticker] ), ALLEXCEPT ( dim_ticker, dim_ticker[sector] ) ),
+			        [Ticker Period Return], , DESC, DENSE
+			    )
+			)
+			```
+		formatString: 0
+		lineageTag: e94914b0-fcb4-45c1-b7d1-37b91185b3ad
+
+	measure 'Avg Daily Volume' = AVERAGE ( fact_prices[volume] )
+		formatString: #,0
+		lineageTag: 60b9dce1-ea00-4fdf-bbbe-4cc15ce303ae
+
+	measure 'Avg Dollar Volume' = AVERAGEX ( fact_prices, fact_prices[close] * fact_prices[volume] )
+		formatString: \$#,0
+		lineageTag: 36751f44-9ed2-47a6-b2d2-b864dbf50f40
+
+	measure 'Latest DQ Run' = MAX ( dq_checks[run_id] )
+		formatString: 0
+		lineageTag: fc1fdf00-9906-40cd-95e3-96b96451fb2a
+
+	measure 'Latest Run Time' = CALCULATE ( MAX ( dq_checks[run_at] ), dq_checks[run_id] = [Latest DQ Run] )
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 97704447-97ef-422e-874c-2b1169d74462
+
+	measure 'Checks in Latest Run' = ```
+			VAR R = [Latest DQ Run]
+			RETURN CALCULATE ( COUNTROWS ( dq_checks ), dq_checks[run_id] = R )
+			```
+		formatString: 0
+		lineageTag: bc847f95-bbe3-4c6d-a963-171531443f04
+
+	measure 'Blocking Failures' = ```
+			VAR R = [Latest DQ Run]
+			RETURN
+			    CALCULATE (
+			        COUNTROWS ( dq_checks ),
+			        dq_checks[run_id] = R, dq_checks[severity] = "BLOCK", dq_checks[status] = "FAIL"
+			    ) + 0
+			```
+		formatString: 0
+		lineageTag: 23e2d4bc-badb-4e3a-b67e-78c429654345
+
+	measure Warnings = ```
+			VAR R = [Latest DQ Run]
+			RETURN
+			    CALCULATE (
+			        COUNTROWS ( dq_checks ),
+			        dq_checks[run_id] = R, dq_checks[severity] = "WARN", dq_checks[status] = "FAIL"
+			    ) + 0
+			```
+		formatString: 0
+		lineageTag: 6fdb7cab-bca9-4611-ad1f-6dbdd92cb936
+
+	measure 'Checks Passed %' = ```
+			VAR R = [Latest DQ Run]
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( COUNTROWS ( dq_checks ), dq_checks[run_id] = R, dq_checks[status] = "PASS" ),
+			        [Checks in Latest Run]
+			    )
+			```
+		formatString: 0.00%
+		lineageTag: 5a773b78-b0e0-4aaf-b592-e13aaac81481
+
+	measure 'Publish Status' = IF ( [Blocking Failures] = 0, "Ready to publish", "Blocked: fix data first" )
+		lineageTag: b3178d62-f417-4342-82e8-7370ce52839f
+
+	measure 'Publish Status Color' = IF ( [Blocking Failures] = 0, "#008A17", "#DC3C3D" )
+		lineageTag: 29663499-62b0-4eea-81d9-846deccb0226
+
+	measure 'Failed Checks' = CALCULATE ( COUNTROWS ( dq_checks ), dq_checks[status] = "FAIL" ) + 0
+		formatString: 0
+		lineageTag: 47551501-15cf-47dc-8eed-eef41fcc9781
+
+	column Value
+		dataType: string
+		isHidden
+		lineageTag: 4848ea5b-15d7-4c10-813d-083fea4a4258
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = { "" }
+

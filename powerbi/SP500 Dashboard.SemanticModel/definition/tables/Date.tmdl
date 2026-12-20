@@ -1,0 +1,64 @@
+table Date
+	lineageTag: 81524a98-7c25-4d09-99de-8d267dbcff1c
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: b4c897b5-34b8-414c-8ff2-03f5bc8538ef
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: bbfef902-90d0-43c1-aa7d-e187773d1f99
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	column Month
+		dataType: string
+		lineageTag: b98a7bc9-25b0-44a5-bbcb-c63b7d6ec46d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Month Num'
+
+	column 'Month Num'
+		dataType: int64
+		formatString: 0
+		lineageTag: b09f7c1f-d6d7-454b-9f53-6bb4299e4e5d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Num]
+
+	column 'Year-Month'
+		dataType: string
+		lineageTag: d090ebde-75ad-45e6-9399-3b28dd4da8d5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year-Month]
+
+	column Quarter
+		dataType: string
+		lineageTag: 0d02c5bc-ea7e-4bcf-a656-862ca3912a3e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+	partition Date = calculated
+		mode: import
+		source = ```
+				ADDCOLUMNS (
+				    CALENDAR ( MIN ( fact_prices[date] ), MAX ( fact_prices[date] ) ),
+				    "Year", YEAR ( [Date] ),
+				    "Month", FORMAT ( [Date], "MMM" ),
+				    "Month Num", MONTH ( [Date] ),
+				    "Year-Month", FORMAT ( [Date], "YYYY-MM" ),
+				    "Quarter", "Q" & QUARTER ( [Date] )
+				)
+				```
+
