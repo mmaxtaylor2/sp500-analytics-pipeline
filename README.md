@@ -2,6 +2,8 @@
 
 PostgreSQL pipeline on 619,040 rows of S&P 500 daily prices (505 companies, 11 sectors, 2013–2018). It loads, cleans and analyzes the data, runs 12 automated data quality checks, and exports a star schema to Power BI.
 
+**Tools:** PostgreSQL (SQL) · Power BI (DAX)
+
 ```mermaid
 flowchart LR
     A["Kaggle CSVs"] -->|COPY| B["stocks_raw<br/>619K rows"]
