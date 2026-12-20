@@ -1,8 +1,8 @@
 # S&P 500 Financial Analytics Pipeline
 
-PostgreSQL pipeline on 619,040 rows of S&P 500 daily prices (505 companies, 11 sectors, 2013–2018). It loads, cleans and analyzes the data, runs 12 automated data quality checks, and exports a star schema to Power BI.
+**Skills:** PostgreSQL (SQL, window functions, plpgsql) · Power BI (DAX) · data quality checks · star schema
 
-**Tools:** PostgreSQL (SQL) · Power BI (DAX)
+PostgreSQL pipeline on 619,040 rows of S&P 500 daily prices (505 companies, 11 sectors, 2013–2018). It loads, cleans and analyzes the data, runs 12 automated data quality checks, and exports a star schema to Power BI.
 
 ```mermaid
 flowchart LR
@@ -57,5 +57,3 @@ for f in 0*.sql; do psql -d financial_practice -f "$f"; done
 | `powerbi/` | Dashboard (`.pbix` and Power BI project), DAX measures, screenshots and build guide |
 
 Full detail on every query and check: [METHODOLOGY.md](METHODOLOGY.md)
-
-**Skills:** PostgreSQL · window functions · plpgsql · data quality controls · star schema modeling · Power BI · DAX
